@@ -1,0 +1,21 @@
+name: Publish ASH 2 beta
+on:
+  push:
+    branches: [main]
+    paths: ['ASH/parts/ASH-2.apk.03']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat ASH/parts/ASH-2.apk.0{0,1,2,3} > ASH-2.apk
+          echo '50882aefffacb8aea04ccdfc96815906d9cf7794e0046bb749bea73cf70deb63  ASH-2.apk' | sha256sum -c -
+          gh release create ash-v2.0-beta ASH-2.apk ASH/ASH-2-Source.zip --target "$GITHUB_SHA" --prerelease --title "ASH 2.0 beta" --notes "Android 12+. See ASH/README.md for permissions and limitations. No on-device testing yet."
