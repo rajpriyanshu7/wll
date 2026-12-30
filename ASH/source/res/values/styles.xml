@@ -1,0 +1,5 @@
+<resources>
+ <string name="access_desc">ASH reads accessible screen controls only for your explicit commands. It can tap, scroll, type and navigate, after review. Disable at any time.</string>
+ <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">false</item><item name="android:windowBackground">#090D18</item><item name="android:colorAccent">#9D91FF</item><item name="android:statusBarColor">#090D18</item><item name="android:navigationBarColor">#090D18</item></style>
+ <style name="VoiceTheme" parent="AppTheme"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/transparent</item><item name="android:backgroundDimEnabled">true</item><item name="android:backgroundDimAmount">0.65</item></style>
+</resources>
