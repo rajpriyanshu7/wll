@@ -1,0 +1,21 @@
+name: Publish ASH 3 beta
+on:
+  push:
+    branches: [main]
+    paths: ['ASH/v3/parts/ASH-3.0.apk.06']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat ASH/v3/parts/ASH-3.0.apk.0{0,1,2,3,4,5,6} > ASH-3.0.apk
+          echo '7097d7b9cef065f798391f24c3a4bd3d2d4b8ee491f8baa9727ca9cce50a0f91  ASH-3.0.apk' | sha256sum -c -
+          gh release create ash-v3.0-beta ASH-3.0.apk ASH/v3/ASH-3.0-Source.zip --target "$GITHUB_SHA" --prerelease --title "ASH 3.0 beta" --notes-file ASH/v3/README.md
