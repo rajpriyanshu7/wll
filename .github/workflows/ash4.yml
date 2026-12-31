@@ -1,0 +1,23 @@
+name: Publish ASH 4 beta
+on:
+  push:
+    branches: [main]
+    paths: ['ASH/v4/changes.json.gz']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify release
+        run: |
+          set -eu
+          python3 ASH/v4/assemble.py
+          echo 'd37a3694c3065d53a80486d6973d0d740e23f555d5386ca42607307005d22e53  ASH-4.0.apk' | sha256sum -c -
+          echo '8a981baba8974013001eb393dba3fea4a0bdbe39322679437fca19f271ee973a  ASH/v4/ASH-4.0-Source.zip' | sha256sum -c -
+      - name: Publish signed Android beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create ash-v4.0-beta ASH-4.0.apk ASH/v4/ASH-4.0-Source.zip --target "$GITHUB_SHA" --prerelease --title "ASH 4.0 beta" --notes-file ASH/v4/README.md
