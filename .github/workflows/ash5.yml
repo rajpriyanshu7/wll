@@ -1,0 +1,21 @@
+name: Publish ASH 5 beta
+on:
+  push:
+    branches: [main]
+    paths: ['ASH/v5/payload.01']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 ASH/v5/assemble.py
+          echo '9f4514a9d968416a11fcfdb8e4fcc3430aad39d0e2e09acaa6cf24511f67aada  ASH-5.0.apk' | sha256sum -c -
+          gh release create ash-v5.0-beta ASH-5.0.apk --target "$GITHUB_SHA" --prerelease --title "ASH 5.0 beta" --notes-file ASH/v5/README.md
